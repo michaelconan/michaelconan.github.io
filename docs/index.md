@@ -5,9 +5,9 @@ title: Clan Conan
 
 ## About Me
 
-I'm Michael Conan — born and raised in Portland, Oregon and now living in Dublin, Ireland with my wife Marisa.
+I'm Michael Conan — born and raised in Portland, Oregon, and back home there with my wife Marisa after three years living in Dublin, Ireland.
 
-I work as a technology consultant for PricewaterhouseCoopers (PwC) in the Dublin Data, Analytics, and AI practice. Marisa has worked in Sales Operations roles at Intel and Gartner.
+I work as a technology consultant for PricewaterhouseCoopers (PwC). Marisa has worked in Sales Operations roles at Intel and Gartner.
 
 This site is where we share updates on life, travel, and the occasional tech deep-dive.
 
