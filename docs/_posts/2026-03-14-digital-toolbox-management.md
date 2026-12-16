@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '💻 Digital Toolbox: Management'
 description: "How I use Jira, HubSpot, and Notion to stay organised across work and life — and what I'm building on top of them."
 categories: tech

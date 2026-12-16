@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '⛰️ Distance and Loss'
 description: 'The challenges of being away from those people and activities that you love'
 categories: travel

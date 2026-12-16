@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🇮🇪 Dublin in Review'
 description: 'Reflecting on cultural contrasts, challenges, and experiences as expats in Dublin.'
 categories: life

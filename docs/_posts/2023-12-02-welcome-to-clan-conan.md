@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '👋 Welcome to Clan Conan!'
 description: 'Introduction to my site and blog'
 categories: intro

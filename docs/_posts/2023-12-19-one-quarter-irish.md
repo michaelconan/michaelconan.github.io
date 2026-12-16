@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🍀 One Quarter Irish'
 description: 'Background and highlights from our recent move to Ireland'
 categories: life

@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🌊 Wild Atlantic Anniversary'
 description: 'Our trip around the Ireland to celebrate 2 years married'
 categories: travel
