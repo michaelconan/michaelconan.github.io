@@ -13,6 +13,5 @@ This site is where we share updates on life, travel, and the occasional tech dee
 
 <div class="quick-links">
   <a href="/blog" class="my-button" target="_top">Blog</a>
-  <a href="/profile" class="my-button my-button-secondary" target="_top">Profile</a>
-  <a href="/projects" class="my-button my-button-secondary" target="_top">Projects</a>
+  <a href="/profile" class="my-button my-button-secondary" target="_top">Profile &amp; Projects</a>
 </div>

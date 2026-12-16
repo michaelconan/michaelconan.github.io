@@ -1,14 +1,24 @@
 projects:
-  # Applied as GitHub repo tags, used to organize list of projects
-  topics:
-  - python
-  - powerbi
-  - appsscript
-  - uipath
-  - robocorp
-  - mulesoft
-  - salesforce
-  - pages
+  # Curated list of most relevant (pinned) repositories, including the coonan-labs org
+  pinned:
+  - name: 'personal-reporting'
+    href: 'https://github.com/coonan-labs/personal-reporting'
+    description: 'Application infrastructure, configuration, and workflow definitions for personal dlt pipelines and dbt models.'
+  - name: 'notion-habits'
+    href: 'https://github.com/coonan-labs/notion-habits'
+    description: 'Simple Python application to create habit tracker records in Notion databases, executed via GitHub Actions.'
+  - name: 'budget-dbt'
+    href: 'https://github.com/michaelconan/budget-dbt'
+    description: 'Project using data build tool (dbt) to load, normalise, and analyse financial transactions with DuckDB.'
+  - name: 'powerbi-service-extract'
+    href: 'https://github.com/michaelconan/powerbi-service-extract'
+    description: 'PowerShell script to extract metadata from Power BI service including workspaces, datasets, reports, dataflows, and links.'
+  - name: 'gsuite-comment-extractor'
+    href: 'https://github.com/michaelconan/gsuite-comment-extractor'
+    description: 'Template and Google Apps Script to programmatically summarize and respond to comments within a Google File.'
+  - name: 'uipath-localscheduler'
+    href: 'https://github.com/michaelconan/uipath-localscheduler'
+    description: 'UiPath bot to schedule execution of local or attended automation using Windows task scheduler.'
 # Social / certification profiles
 profiles:
 - title: 'linkedin'
