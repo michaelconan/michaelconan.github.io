@@ -1,6 +1,50 @@
-# Clan Conan Subscription - Unit Testing Guide
+# Clan Conan Subscription
 
-Local unit testing for Google Apps Script using Jest. This project includes 12 passing tests with ~57% code coverage, running in under 2 seconds.
+Email subscriptions for the static blog, built on a Google Form, a Google Sheet, and a spreadsheet-bound Google Apps Script, with unit tests that run locally with Jest (12 passing tests, ~57% coverage, under 2 seconds).
+
+## Overview
+
+The static site cannot store subscribers, so the subscription mechanism runs entirely inside Google Apps Script, bound to the subscription spreadsheet:
+
+- **`Subscribers.js`** handles sign-ups. The installable `onFormSubmit` trigger re-reads the form response whose timestamp matches the sheet event (within one second), then UPSERTs it into the `Subscriptions` tab keyed on response ID. Columns are response ID, timestamp, the respondent's edit-response URL, their email, their subscription choice, and an approval checkbox. New rows email the owner for approval; edits update the existing row and preserve the approval state.
+- **`Notifications.js`** handles delivery. The daily `sendNotifications` trigger reads the `last_blog_date` watermark from script properties, fetches the Atom feed, and emails every subscriber whose row is both subscribed (`Yes`) and approved. Emails are sent individually so each one can carry that subscriber's personal edit-response link, and sending stops when the daily `MailApp` quota is exhausted.
+
+`getActiveSubscribers()` is the bridge between the two: it returns only approved, currently subscribed rows.
+
+### How it integrates with the XML feed
+
+`jekyll-feed` publishes `/feed.xml` as Atom on every site deploy. `getNewBlogs()` fetches it with `UrlFetchApp`, parses it with `XmlService` in the `http://www.w3.org/2005/Atom` namespace, and uses four fields per entry:
+
+| Field | Use |
+| --- | --- |
+| `published` | Truncated to the day and compared with the watermark; an entry counts as new when it is at least one day newer |
+| `title` | Email heading for the entry |
+| `summary` | Post excerpt, inlined as HTML in the email body |
+| `link` (`href`) | Absolute URL to the post |
+
+Script properties drive the job and keep configuration out of the repo:
+
+| Property | Purpose |
+| --- | --- |
+| `rss_feed_url` | Feed to poll, e.g. `https://michaelconan.github.io/feed.xml` |
+| `last_blog_date` | Watermark in `Date#toDateString()` format; set once at first deploy, then maintained by the job |
+
+## Deploying with clasp
+
+The script is pushed to Apps Script with [clasp](https://github.com/google/clasp). It is container-bound to the subscription spreadsheet (hence `SpreadsheetApp.getActive()`), so `scriptId` in `.clasp.json` must point at that bound project.
+
+1. **Enable the Apps Script API** once at <https://script.google.com/home/usersettings>.
+2. **Authenticate** with `npx @google/clasp login`. Credentials are stored by clasp outside the repo, so nothing is committed.
+3. **Confirm the target** in `.clasp.json`: `scriptId` is the bound script, and `rootDir` should be a relative path such as `.` so the config works on any machine. Locally it is currently an absolute path that needs adjusting per machine.
+4. **Push:** `npx @google/clasp push` uploads every file not excluded by `.claspignore` (`node_modules/`, `__tests__/`, `coverage/`, `jest.config.js`). Use `npx @google/clasp push --watch` to upload on save, and `npx @google/clasp pull` to bring edits made in the browser back into the repo.
+5. **Deploy a version** with `npx @google/clasp deploy --description "v1.0.1"` and list versions with `npx @google/clasp deployments`. Versions matter for API-executable deployments; the spreadsheet triggers run from the saved project.
+6. **Create the triggers** in the Apps Script editor, since triggers are account state rather than files:
+   - `onFormSubmit` — installable trigger, from spreadsheet, on form submit
+   - `sendNotifications` — time-driven, daily (the docstring says midnight UTC; `appsscript.json` uses the `Europe/Dublin` time zone)
+7. **Set the script properties** `rss_feed_url` and `last_blog_date` (Project Settings → Script properties) before the first scheduled run.
+8. **Validate:** run `npm test` locally, then use `Test.js` functions in the editor for the paths that need real Google APIs.
+
+`appsscript.json` declares the OAuth scopes the script needs: `userinfo.email`, `spreadsheets.currentonly`, `forms`, `script.send_mail`, `script.external_request`, and `script.scriptapp`.
 
 ## Quick Start
 
