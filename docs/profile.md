@@ -1,7 +1,9 @@
 ---
 layout: default
-title: Profile
-description: 'Overview of my work experience and skills'
+title: Profile & Projects
+description: 'Overview of my work experience, skills, and selected projects'
+redirect_from:
+  - /projects
 ---
 
 ## Background
@@ -61,6 +63,21 @@ Earlier in my consulting career I delivered many projects leveraging process aut
   <span class="skill-tag">Tableau</span>
   <span class="skill-tag">Microsoft Excel</span>
 </div>
+
+## Selected Projects
+
+Open-source projects I maintain for personal productivity, skills training, and reusable tooling. This is a curated selection rather than a full list.
+
+<ul class="project-list">
+{% for project in site.data.me.projects.pinned %}
+  <li class="project-item">
+    <a href="{{ project.href }}" target="_blank" rel="noopener">{{ project.name }}</a>
+    <p class="project-description">{{ project.description }}</p>
+  </li>
+{% endfor %}
+</ul>
+
+More on [GitHub](https://github.com/michaelconan){: target="_blank" } and [Coonan Labs](https://github.com/coonan-labs){: target="_blank" }.
 
 ## Profiles & Certifications
 

@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🔒 Digital Toolbox: Security'
 description: 'Using technology and behaviours to improve the security of my digital footprint'
 categories: tech

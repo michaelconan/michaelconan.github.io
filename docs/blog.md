@@ -10,23 +10,40 @@ Sharing about travel, life and projects — just for fun and on no defined sched
 
 Personal posts will be shared here, while work-specific articles will be posted on Substack. [Subscribe to either or both at the bottom of this page.](#subscribe){: target="_top" }
 
-<div class="post-list">
-{% for category in site.categories %}
-  <div class="post-category">
-    {% capture category_name %}{{ category | first }}{% endcapture %}
-    <h3>{{ category_name }}</h3>
-    <ul>
-    {% for post in site.categories[category_name] %}
-      <li class="post-item">
-        <a href="{{ site.baseurl }}{{ post.url }}" target="_top">{{ post.title }}</a>
-        <span class="post-date">{{ post.date | date: "%d %b %Y" }}</span>
-        <p class="post-excerpt">{{ post.excerpt }}</p>
-      </li>
+<div class="post-controls">
+  <div class="post-filters" role="group" aria-label="Filter posts by category">
+    <button type="button" class="post-filter is-active" data-filter="all" aria-pressed="true">All</button>
+    {% assign sorted_categories = site.categories | sort %}
+    {% for category in sorted_categories %}
+      {% capture category_name %}{{ category | first }}{% endcapture %}
+      <button type="button" class="post-filter" data-filter="{{ category_name | slugify }}" aria-pressed="false">{{ category_name | capitalize }}</button>
     {% endfor %}
-    </ul>
   </div>
+  <div class="post-sort" role="group" aria-label="Sort posts by date">
+    <button type="button" class="post-sort-button is-active" data-sort="desc" aria-pressed="true">Newest</button>
+    <button type="button" class="post-sort-button" data-sort="asc" aria-pressed="false">Oldest</button>
+  </div>
+</div>
+
+<div class="post-list">
+{% for post in site.posts %}
+  {% capture post_categories %}{% for category in post.categories %}{{ category | slugify }} {% endfor %}{% endcapture %}
+  <article class="post-item" data-categories="{{ post_categories | strip }}" data-date="{{ post.date | date_to_xmlschema }}">
+    <a href="{{ site.baseurl }}{{ post.url }}" target="_top">{{ post.title }}</a>
+    <span class="post-date">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+    </span>
+    {% for category in post.categories %}
+      <span class="post-category-label">{{ category | capitalize }}</span>
+    {% endfor %}
+    <p class="post-excerpt">{{ post.excerpt | strip_html | normalize_whitespace }}</p>
+  </article>
 {% endfor %}
 </div>
+
+<p class="post-empty" hidden>No posts in this category yet.</p>
+
+{% include blog-posts.html %}
 
 ---
 

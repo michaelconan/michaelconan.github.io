@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🗺️ Gotta See It All'
 description: 'Checking off countries, counties, and filling out the map'
 categories: travel

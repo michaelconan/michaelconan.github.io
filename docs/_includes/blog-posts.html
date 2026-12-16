@@ -1,0 +1,81 @@
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var list = document.querySelector('.post-list');
+    var filters = document.querySelectorAll('.post-filter');
+    var sortButtons = document.querySelectorAll('.post-sort-button');
+    var empty = document.querySelector('.post-empty');
+
+    if (!list || !filters.length) return;
+
+    var items = Array.prototype.slice.call(list.querySelectorAll('.post-item'));
+
+    function categoriesOf(item) {
+      return (item.getAttribute('data-categories') || '').split(/\s+/);
+    }
+
+    function activeFilter() {
+      var active = document.querySelector('.post-filter.is-active');
+      return active ? active.getAttribute('data-filter') : 'all';
+    }
+
+    function applyFilter(filter) {
+      var visible = 0;
+
+      items.forEach(function (item) {
+        var show = filter === 'all' || categoriesOf(item).indexOf(filter) !== -1;
+        item.hidden = !show;
+        if (show) visible++;
+      });
+
+      filters.forEach(function (button) {
+        var isActive = button.getAttribute('data-filter') === filter;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+
+      if (empty) empty.hidden = visible !== 0;
+    }
+
+    function sortBy(direction) {
+      items.sort(function (a, b) {
+        var first = Date.parse(a.getAttribute('data-date'));
+        var second = Date.parse(b.getAttribute('data-date'));
+        return direction === 'asc' ? first - second : second - first;
+      });
+
+      items.forEach(function (item) {
+        list.appendChild(item);
+      });
+
+      sortButtons.forEach(function (button) {
+        var isActive = button.getAttribute('data-sort') === direction;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+    }
+
+    filters.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var filter = button.getAttribute('data-filter');
+        applyFilter(filter);
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', filter === 'all' ? location.pathname : '#' + filter);
+        }
+      });
+    });
+
+    sortButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        sortBy(button.getAttribute('data-sort'));
+      });
+    });
+
+    var initialFilter = location.hash.replace('#', '');
+    var isKnownFilter = Array.prototype.some.call(filters, function (button) {
+      return button.getAttribute('data-filter') === initialFilter;
+    });
+
+    applyFilter(isKnownFilter ? initialFilter : 'all');
+  });
+</script>

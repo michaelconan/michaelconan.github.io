@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🟢 Going Green'
 description: 'Embracing the culture and people of our temporary island home'
 categories: life

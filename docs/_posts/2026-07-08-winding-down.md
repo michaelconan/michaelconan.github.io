@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🔚 Winding Down'
 description: 'Wrapping up our Irish adventure and coming to terms with our upcoming repatriation.'
 categories: life

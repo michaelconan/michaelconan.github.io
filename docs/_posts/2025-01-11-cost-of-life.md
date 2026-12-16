@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '💰 Cost of Life'
 description: 'A bit about the financial decisions and costs of our life abroad'
 categories: life

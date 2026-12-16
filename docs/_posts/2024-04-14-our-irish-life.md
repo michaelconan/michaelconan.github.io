@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🍺 Our Irish Life'
 description: 'A bit about the life we have created in the months since moving to Dublin'
 categories: life

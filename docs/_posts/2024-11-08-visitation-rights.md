@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '🧳 Visitation Rights'
 description: 'Showing our family and friends what our life in Dublin is all about'
 categories: life

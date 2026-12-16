@@ -1,5 +1,5 @@
 ---
-# layout: post
+layout: default
 title: '⛪️ Church in the City'
 description: 'Discovering community, belonging, and growth at City Church in modern Dublin'
 categories: life
